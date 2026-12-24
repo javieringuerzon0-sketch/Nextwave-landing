@@ -102,6 +102,14 @@ const ProjectInquiry: React.FC = () => {
         },
       };
 
+      if (!supabase) {
+        trackFormSubmit('project_inquiry', false);
+        alert(
+          'El formulario no está disponible en este momento. Por favor intenta nuevamente más tarde o contáctanos directamente.'
+        );
+        return;
+      }
+
       // Guardar en Supabase
       const { error } = await supabase.from('project_inquiries').insert([sanitizedData]);
 
