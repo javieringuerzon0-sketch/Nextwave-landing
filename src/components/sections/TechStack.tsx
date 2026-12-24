@@ -20,7 +20,6 @@ const TechStack: React.FC = () => {
     window.addEventListener('resize', updateSize);
 
     let animationFrame: number;
-    const time = 0;
     const cycleDuration = 6000; // Total cycle duration in ms
     const lineDrawDuration = 800; // Duration for each line to draw in ms
 
@@ -144,7 +143,7 @@ const TechStack: React.FC = () => {
       animationFrame = requestAnimationFrame(animate);
     };
 
-    animate();
+    animationFrame = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('resize', updateSize);

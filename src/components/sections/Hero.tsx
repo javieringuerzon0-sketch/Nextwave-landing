@@ -1,5 +1,8 @@
 import React from 'react';
 
+const DEMO_URL = 'https://recepcionista-dental.apps.grok.bot';
+const WHATSAPP_URL = 'https://wa.me/526122893294';
+
 const Hero: React.FC = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-[#010a09] pt-20 pb-16 font-manrope">
@@ -24,7 +27,7 @@ const Hero: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 md:space-y-8">
             <div className="award-badge inline-flex items-center gap-2 px-4 py-2 rounded-full border backdrop-blur-md relative overflow-visible group cursor-pointer">
               <span className="text-[10px] sm:text-xs tracking-widest uppercase font-bold flex items-center gap-2 relative z-10">
-                DISEÑO PREMIADO
+                BOTS IA 24/7
                 <svg className="award-star w-3.5 h-3.5" viewBox="0 0 24 24">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                 </svg>
@@ -33,27 +36,29 @@ const Hero: React.FC = () => {
 
             <div className="space-y-4">
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.1]">
-                Creamos <br />
+                Automatizamos <br />
                 <span className="bg-clip-text text-transparent bg-gradient-to-br from-white to-[#ffcd75]">
-                  Experiencias
+                  procesos
                 </span>{' '}
                 <br />
-                que Trascienden
+                con Bots 24/7
               </h1>
 
               <p className="text-base md:text-lg text-white/80 max-w-xl leading-relaxed font-medium">
-                Transformamos ideas en productos digitales excepcionales. Desde interfaces
-                intuitivas hasta sistemas de diseño completos, creamos soluciones visuales que
-                impulsan el crecimiento de tu marca.
+                NextWave IA es una empresa de automatización digital especializada en bots de
+                negocio y recepcionistas virtuales 24/7. El desarrollo web sigue disponible como
+                servicio complementario para clínicas y negocios en México.
               </p>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-col sm:flex-row gap-3">
               <a
-                href="#project-inquiry"
+                href={DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="apple-cta-primary group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-black rounded-full text-sm font-semibold transition-all duration-500"
               >
-                <span>Iniciar Proyecto</span>
+                <span>Probar demo en vivo</span>
                 <svg
                   className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5"
                   fill="none"
@@ -63,6 +68,14 @@ const Hero: React.FC = () => {
                 >
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="apple-cta-secondary group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white/90 transition-all duration-500"
+              >
+                <span>WhatsApp +52 612 289 3294</span>
               </a>
             </div>
           </div>
@@ -88,43 +101,43 @@ const Hero: React.FC = () => {
                   </svg>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-white tracking-tighter">150+</div>
+                  <div className="text-3xl font-bold text-white tracking-tighter">&lt;2s</div>
                   <div className="text-[10px] font-bold text-white/40 uppercase tracking-widest mt-0.5">
-                    Proyectos Entregados
+                    Respuesta del bot
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 mb-8">
                 <div className="flex justify-between items-center text-[10px] font-bold text-white/50 tracking-wider">
-                  <span>SATISFACCIÓN DEL CLIENTE</span>
-                  <span>98%</span>
+                  <span>ATENCIÓN EN ESPAÑOL E INGLÉS</span>
+                  <span>24/7</span>
                 </div>
                 <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-white rounded-full transition-all duration-1000"
-                    style={{ width: '98%' }}
+                    style={{ width: '100%' }}
                   ></div>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/5 text-center">
                 <div className="hover:scale-105 transition-transform">
-                  <div className="text-xl font-bold text-white mb-1">5+</div>
+                  <div className="text-xl font-bold text-white mb-1">24/7</div>
                   <div className="text-[9px] font-bold text-white/30 uppercase tracking-widest">
-                    AÑOS
+                    BOTS
                   </div>
                 </div>
                 <div className="border-x border-white/5 hover:scale-105 transition-transform">
-                  <div className="text-xl font-bold text-white mb-1">24/7</div>
+                  <div className="text-xl font-bold text-white mb-1">ES/EN</div>
                   <div className="text-[9px] font-bold text-white/30 uppercase tracking-widest">
-                    SOPORTE
+                    IDIOMAS
                   </div>
                 </div>
                 <div className="hover:scale-105 transition-transform">
-                  <div className="text-xl font-bold text-white mb-1">100%</div>
+                  <div className="text-xl font-bold text-white mb-1">0</div>
                   <div className="text-[9px] font-bold text-white/30 uppercase tracking-widest">
-                    CALIDAD
+                    DATOS FALSOS
                   </div>
                 </div>
               </div>
@@ -134,34 +147,34 @@ const Hero: React.FC = () => {
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div> ACTIVO
                 </span>
                 <span className="text-[9px] font-bold px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 uppercase">
-                  PREMIUM
+                  DEMO EN VIVO
                 </span>
               </div>
             </div>
 
-            {/* Tarjeta de Clientes */}
+            {/* Capacidades verificables */}
             <div className="bg-white/[0.02] backdrop-blur-2xl border border-white/5 rounded-[40px] p-8 overflow-hidden relative group">
               <h3 className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] mb-8">
-                Clientes Destacados
+                Automatización verificable
               </h3>
               <div className="flex gap-16 animate-marquee whitespace-nowrap items-center">
                 <div className="flex shrink-0 gap-16 items-center text-white/40">
-                  <span className="text-sm font-['Orbitron'] tracking-[0.2em]">ORBIT</span>
-                  <span className="text-xl font-['Pacifico'] tracking-normal lowercase">Retro</span>
-                  <span className="text-2xl font-['Bebas_Neue'] tracking-wider">SUMMIT</span>
+                  <span className="text-sm font-['Orbitron'] tracking-[0.2em]">24/7</span>
+                  <span className="text-xl font-['Pacifico'] tracking-normal lowercase">bots</span>
+                  <span className="text-2xl font-['Bebas_Neue'] tracking-wider">ES/EN</span>
                   <span className="text-sm font-['Montserrat'] font-black tracking-tighter">
-                    TECH
+                    CITAS
                   </span>
-                  <span className="text-2xl font-['Caveat'] tracking-normal">Aura</span>
+                  <span className="text-2xl font-['Caveat'] tracking-normal">Leads</span>
                 </div>
                 <div className="flex shrink-0 gap-16 items-center text-white/40">
-                  <span className="text-sm font-['Orbitron'] tracking-[0.2em]">ORBIT</span>
-                  <span className="text-xl font-['Pacifico'] tracking-normal lowercase">Retro</span>
-                  <span className="text-2xl font-['Bebas_Neue'] tracking-wider">SUMMIT</span>
+                  <span className="text-sm font-['Orbitron'] tracking-[0.2em]">24/7</span>
+                  <span className="text-xl font-['Pacifico'] tracking-normal lowercase">bots</span>
+                  <span className="text-2xl font-['Bebas_Neue'] tracking-wider">ES/EN</span>
                   <span className="text-sm font-['Montserrat'] font-black tracking-tighter">
-                    TECH
+                    CITAS
                   </span>
-                  <span className="text-2xl font-['Caveat'] tracking-normal">Aura</span>
+                  <span className="text-2xl font-['Caveat'] tracking-normal">Leads</span>
                 </div>
               </div>
               <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#010a09] to-transparent z-10"></div>

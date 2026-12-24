@@ -103,7 +103,7 @@ const ProjectInquiry: React.FC = () => {
       };
 
       // Guardar en Supabase
-      const { data, error } = await supabase.from('project_inquiries').insert([sanitizedData]);
+      const { error } = await supabase.from('project_inquiries').insert([sanitizedData]);
 
       if (error) {
         // Track failed submission

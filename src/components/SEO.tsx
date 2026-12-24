@@ -11,12 +11,12 @@ interface SEOProps {
 }
 
 const SEO: React.FC<SEOProps> = ({
-  title = 'NextWave IA - Desarrollo Web con Inteligencia Artificial en México',
-  description = 'Agencia líder en desarrollo web con IA en México. Creamos páginas web, aplicaciones móviles y estrategias de marketing digital que transforman tu negocio. Especialistas en React, Next.js y soluciones personalizadas.',
+  title = 'NextWave IA - Bots 24/7 y Automatización de Procesos en México',
+  description = 'NextWave IA automatiza procesos de negocio con bots y recepcionistas virtuales 24/7 en español e inglés. Desarrollo web disponible como servicio complementario.',
   image = 'https://nextwave-ia-landing.vercel.app/og-image.png',
   url = 'https://nextwave-ia-landing.vercel.app',
   type = 'website',
-  keywords = 'desarrollo web, inteligencia artificial, IA, México, páginas web, aplicaciones móviles, marketing digital, React, Next.js, diseño web, agencia digital, transformación digital',
+  keywords = 'automatización digital, bots 24/7, recepcionista virtual, inteligencia artificial, NextWave IA, México, desarrollo web, transformación digital',
 }) => {
   return (
     <Helmet>

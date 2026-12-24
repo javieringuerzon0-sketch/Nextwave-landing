@@ -2,10 +2,11 @@ import React, { useEffect, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Hero from '../components/sections/Hero';
+import Bots247 from '../components/sections/Bots247';
 import About from '../components/sections/About';
 import Portfolio from '../components/sections/Portfolio';
 import TechStack from '../components/sections/TechStack';
-import Testimonials from '../components/sections/Testimonials';
+import LiveBotProofs from '../components/sections/LiveBotProofs';
 import Pricing from '../components/sections/Pricing';
 import ProjectInquiry from '../components/sections/ProjectInquiry';
 
@@ -72,10 +73,10 @@ const HomePage: React.FC = () => {
   return (
     <>
       <SEO
-        title="NextWave IA - Desarrollo Web con Inteligencia Artificial en México"
-        description="Agencia líder en desarrollo web con IA en México. Creamos páginas web, aplicaciones móviles y estrategias de marketing digital. Especialistas en React, Next.js y soluciones con IA."
+        title="NextWave IA - Bots 24/7 y Automatización de Procesos en México"
+        description="NextWave IA automatiza procesos de negocio con bots y recepcionistas virtuales 24/7 en español e inglés. Desarrollo web disponible como servicio complementario."
         url="https://nextwave-ia-landing.vercel.app"
-        keywords="desarrollo web México, inteligencia artificial, páginas web, aplicaciones móviles, marketing digital, React, Next.js, diseño web, agencia digital, IA"
+        keywords="automatización digital, bots 24/7, recepcionista virtual, inteligencia artificial, NextWave IA, México, desarrollo web"
       />
       <main className="relative">
         <Hero />
@@ -91,9 +92,10 @@ const HomePage: React.FC = () => {
         ></div>
 
         <div className="relative z-10 w-full">
+          <Bots247 />
           <About />
           <Portfolio />
-          <Testimonials />
+          <LiveBotProofs />
           <Pricing />
           <TechStack />
           <ProjectInquiry />

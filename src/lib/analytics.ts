@@ -148,18 +148,26 @@ export function initClarity() {
     return;
   }
 
-  // @ts-expect-error - Clarity initialization script
-  (function (c, l, a, r, i, t, y) {
+  (function (
+    c: Window & { clarity?: { (...args: unknown[]): void; q?: unknown[] } },
+    l: Document,
+    a: 'clarity',
+    r: 'script',
+    i: string
+  ) {
     c[a] =
       c[a] ||
       function (...args: unknown[]) {
-        (c[a].q = c[a].q || []).push(args);
+        const clarityFn = c[a];
+        if (!clarityFn) return;
+        clarityFn.q = clarityFn.q || [];
+        clarityFn.q.push(args);
       };
-    t = l.createElement(r);
-    t.async = 1;
+    const t = l.createElement(r);
+    t.async = true;
     t.src = 'https://www.clarity.ms/tag/' + i;
-    y = l.getElementsByTagName(r)[0];
-    y.parentNode.insertBefore(t, y);
+    const y = l.getElementsByTagName(r)[0];
+    y?.parentNode?.insertBefore(t, y);
   })(window, document, 'clarity', 'script', CLARITY_PROJECT_ID);
 
   console.log('✅ Microsoft Clarity initialized');
