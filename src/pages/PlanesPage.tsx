@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight, Globe, Smartphone, TrendingUp } from 'lucide-react';
 import SEO from '../components/SEO';
+import Pricing from '../components/sections/Pricing';
 
 const PlanesPage = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -22,64 +23,6 @@ const PlanesPage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const webPlans = [
-    {
-      id: '1',
-      name: 'ECONÓMICO',
-      price: '5,550',
-      time: '5-7 días',
-      description: 'Ideal para: Emprendedores y startups',
-      features: [
-        'Hasta 2 secciones de información',
-        'Diseño Web 100% responsivo',
-        'Certificado SSL incluido',
-        'Hosting por 1 año',
-        'Dominio .com por 1 año',
-      ],
-      featured: false,
-      accentColor: 'rgba(92,225,230,0.1)',
-      stripeUrl: 'https://buy.stripe.com/test_4gM3cv04R7vg4sXdGE83C06',
-    },
-    {
-      id: '3',
-      name: 'NEGOCIOS',
-      price: '8,800',
-      time: '7-10 días',
-      description: 'Ideal para: Negocios establecidos',
-      features: [
-        'Hasta 6 secciones profesionales',
-        'Diseño responsive avanzado',
-        'Compatibilidad total móviles',
-        'Certificado SSL Premium',
-        'Hosting + Dominio 1 año',
-        'Imagen profesional de marca',
-      ],
-      featured: false,
-      accentColor: 'rgba(129,140,248,0.1)',
-      stripeUrl: 'https://buy.stripe.com/test_eVqeVd2cZ3f08Jd5a883C07',
-    },
-    {
-      id: '8',
-      name: 'WEB PRO PLUS',
-      price: '17,799',
-      time: '+20 días',
-      isPremium: true,
-      description: 'Ideal para: Empresas enfocadas en ventas',
-      features: [
-        'Todo de WEB PRO incluido',
-        'Landing Page adicional',
-        'Estructura 100% enfocada a ventas',
-        'Sistema de captación de leads',
-        'Auditoría completa de ventas',
-        'Estrategia de conversión',
-        'Soporte premium 6 meses',
-      ],
-      featured: true,
-      accentColor: 'rgba(251,191,36,0.15)',
-      stripeUrl: 'https://buy.stripe.com/test_5kQ28rbNzeXI8Jd32083C09',
-    },
-  ];
 
   const additionalServices = [
     {
@@ -129,10 +72,10 @@ const PlanesPage = () => {
   return (
     <>
       <SEO
-        title="Planes y Servicios - NextWave IA | Desarrollo Web, Apps y Marketing"
-        description="Descubre nuestros planes de desarrollo web profesional, aplicaciones móviles y servicios de marketing digital. Desde $5,550 MXN. Soluciones personalizadas con IA."
+        title="Planes de Bots 24/7 - NextWave IA | Recepcionista virtual y automatización"
+        description="Planes de NextWave IA: Recepcionista Web 24/7 desde $890 MXN/mes, Omnicanal Web + WhatsApp y Automatización Pro + Agenda. Desarrollo web disponible como servicio complementario."
         url="https://nextwave-ia-landing.vercel.app/planes"
-        keywords="planes desarrollo web, precios páginas web, aplicaciones móviles México, marketing digital, servicios web IA"
+        keywords="recepcionista virtual, bots 24/7, automatización WhatsApp, precios NextWave IA, México"
       />
       <div className="bg-black text-white min-h-screen font-manrope overflow-x-hidden">
         {/* Progress Bar */}
@@ -149,153 +92,28 @@ const PlanesPage = () => {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lime-400/30 bg-lime-500/10 backdrop-blur-sm mb-6 animate-badge-glow shadow-lg shadow-lime-500/20">
               <div className="w-2 h-2 rounded-full bg-lime-400 animate-pulse shadow-lg shadow-lime-400/50" />
-              <span className="text-xs text-lime-300 font-semibold">Planes Profesionales</span>
+              <span className="text-xs text-lime-300 font-semibold">
+                Bots 24/7 y automatización
+              </span>
             </div>
 
             {/* Title */}
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
-              Soluciones Digitales{' '}
+              Planes de bots{' '}
               <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent">
-                A Tu Medida
+                y automatización
               </span>
             </h1>
 
             {/* Description */}
             <p className="text-lg text-white/60 mb-10 max-w-2xl">
-              Desde sitios web profesionales hasta aplicaciones móviles y estrategias de marketing
-              digital
+              Recepcionista virtual 24/7, WhatsApp y agenda. El desarrollo web sigue disponible como
+              servicio complementario.
             </p>
           </div>
         </section>
 
-        {/* Sección 1: Desarrollo Web */}
-        <section className="relative py-16 px-6 border-t border-white/5">
-          {/* Sutiles resplandores de fondo */}
-          <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-indigo-500/5 blur-[120px] rounded-full pointer-events-none" />
-
-          <div className="relative z-10 max-w-7xl mx-auto">
-            {/* Section Header */}
-            <div className="text-center mb-12 space-y-3">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                Desarrollo Web
-              </h2>
-              <p className="text-sm text-white/40 max-w-xl mx-auto">
-                Sitios web modernos y responsivos que convierten visitantes en clientes
-              </p>
-            </div>
-
-            {/* Plans Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {webPlans.map(plan => (
-                <div
-                  key={plan.id}
-                  className={`group relative flex flex-col h-full overflow-hidden rounded-[28px] border p-7 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 ${
-                    plan.featured
-                      ? 'border-amber-500/30 bg-white/[0.04] shadow-[0_20px_40px_-15px_rgba(251,191,36,0.1)]'
-                      : 'border-white/5 bg-white/[0.02] hover:border-white/10'
-                  }`}
-                >
-                  {/* Efecto de luz interna en hover */}
-                  <div
-                    className="absolute -right-10 -top-10 w-40 h-40 blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-                    style={{ backgroundColor: plan.accentColor }}
-                  />
-
-                  <div className="relative flex justify-between items-start mb-8">
-                    <div className="space-y-3">
-                      <div
-                        className={`flex items-center justify-center w-7 h-7 rounded-full border text-[10px] font-bold ${
-                          plan.featured
-                            ? 'border-amber-500/50 text-amber-400 bg-amber-500/10'
-                            : 'border-white/20 text-white/60 bg-white/5'
-                        }`}
-                      >
-                        {plan.id}
-                      </div>
-                      <h3
-                        className={`text-lg font-bold tracking-wide ${plan.featured ? 'text-amber-400' : 'text-white'}`}
-                      >
-                        {plan.name}
-                        {plan.isPremium && <span className="ml-1 text-xs">⭐⭐</span>}
-                      </h3>
-                    </div>
-
-                    <div className="text-right">
-                      <div className="text-3xl font-bold text-white tracking-tighter">
-                        ${plan.price}
-                      </div>
-                      <div className="text-[9px] font-bold text-white/30 tracking-widest mt-0.5">
-                        MXN
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider border ${
-                        plan.featured
-                          ? 'border-amber-500/20 text-amber-500 bg-amber-500/5'
-                          : 'border-white/10 text-white/40 bg-white/5'
-                      }`}
-                    >
-                      • {plan.time}
-                    </span>
-                    {plan.isPremium && (
-                      <span className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                        PREMIUM
-                      </span>
-                    )}
-                  </div>
-
-                  <ul className="flex-1 space-y-3.5 mb-10">
-                    {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <div
-                          className={`mt-1 h-3.5 w-3.5 flex items-center justify-center shrink-0 ${
-                            plan.featured ? 'text-amber-400' : 'text-cyan-400'
-                          }`}
-                        >
-                          <svg
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={3}
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                        <span className="text-sm text-white/60 font-medium leading-tight">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="space-y-5">
-                    <a
-                      href={plan.stripeUrl}
-                      className={`block w-full py-4 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 text-center ${
-                        plan.featured
-                          ? 'bg-amber-400 text-black hover:bg-amber-300 shadow-lg shadow-amber-500/20'
-                          : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20'
-                      }`}
-                    >
-                      Comenzar ahora
-                    </a>
-                    <div
-                      className={`text-[10px] text-center font-bold tracking-widest uppercase ${
-                        plan.featured ? 'text-amber-500/40' : 'text-white/20'
-                      }`}
-                    >
-                      {plan.description}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Pricing />
 
         {/* Sección 2: Otros Servicios Digitales */}
         <section className="relative py-16 px-6 border-t border-white/5">
@@ -392,21 +210,20 @@ const PlanesPage = () => {
 
               <div className="relative z-10 text-center">
                 <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-                  ¿Buscas más opciones?
+                  ¿Quieres ver el bot en vivo?
                 </h2>
                 <p className="text-base md:text-lg text-white/60 mb-10 max-w-xl mx-auto leading-relaxed">
-                  Explora nuestra lista completa de planes y servicios personalizados para encontrar
-                  la solución perfecta.
+                  Prueba la demo de la recepcionista virtual o cotiza tu plan por WhatsApp.
                 </p>
 
                 <div className="flex justify-center">
                   <a
-                    href="https://nextwave-ia-info.vercel.app/"
+                    href="https://recepcionista-dental.apps.grok.bot"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="apple-cta-primary group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-black rounded-full font-semibold text-sm transition-all duration-500"
                   >
-                    <span>Ver Todos los Planes</span>
+                    <span>Probar demo en vivo</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
                 </div>

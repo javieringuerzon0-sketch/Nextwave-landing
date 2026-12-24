@@ -1,64 +1,7 @@
 import React from 'react';
+import { DEMO_URL, WEB_DEV_WHATSAPP_MESSAGE, botPlans, whatsappUrl } from '../../data/botPricing';
 
 const Pricing: React.FC = () => {
-  const plans = [
-    {
-      id: '1',
-      name: 'ECONÓMICO',
-      price: '5,550',
-      time: '5-7 días',
-      description: 'Ideal para: Emprendedores y startups',
-      features: [
-        'Hasta 2 secciones de información',
-        'Diseño Web 100% responsivo',
-        'Certificado SSL incluido',
-        'Hosting por 1 año',
-        'Dominio .com por 1 año',
-      ],
-      featured: false,
-      accentColor: 'rgba(92,225,230,0.1)',
-      stripeUrl: 'https://buy.stripe.com/test_4gM3cv04R7vg4sXdGE83C06',
-    },
-    {
-      id: '3',
-      name: 'NEGOCIOS',
-      price: '8,800',
-      time: '7-10 días',
-      description: 'Ideal para: Negocios establecidos',
-      features: [
-        'Hasta 6 secciones profesionales',
-        'Diseño responsive avanzado',
-        'Compatibilidad total móviles',
-        'Certificado SSL Premium',
-        'Hosting + Dominio 1 año',
-        'Imagen profesional de marca',
-      ],
-      featured: false,
-      accentColor: 'rgba(129,140,248,0.1)',
-      stripeUrl: 'https://buy.stripe.com/test_eVqeVd2cZ3f08Jd5a883C07',
-    },
-    {
-      id: '8',
-      name: 'WEB PRO PLUS',
-      price: '17,799',
-      time: '+20 días',
-      isPremium: true,
-      description: 'Ideal para: Empresas enfocadas en ventas',
-      features: [
-        'Todo de WEB PRO incluido',
-        'Landing Page adicional',
-        'Estructura 100% enfocada a ventas',
-        'Sistema de captación de leads',
-        'Auditoría completa de ventas',
-        'Estrategia de conversión',
-        'Soporte premium 6 meses',
-      ],
-      featured: true,
-      accentColor: 'rgba(251,191,36,0.15)',
-      stripeUrl: 'https://buy.stripe.com/test_5kQ28rbNzeXI8Jd32083C09',
-    },
-  ];
-
   return (
     <section id="pricing" className="relative py-24 bg-transparent overflow-hidden font-manrope">
       {/* Sutiles resplandores de fondo */}
@@ -72,15 +15,16 @@ const Pricing: React.FC = () => {
             Inversión Inteligente
           </div>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white font-manrope">
-            Planes de Desarrollo
+            Planes de Bots 24/7 y Automatización
           </h2>
-          <p className="text-sm text-white/40 max-w-xl mx-auto tracking-wide leading-relaxed">
-            Soluciones web de alto impacto diseñadas para escalar tu negocio digital.
+          <p className="text-sm text-white/40 max-w-2xl mx-auto tracking-wide leading-relaxed">
+            Recepcionistas virtuales y automatización de procesos para clínicas y negocios. Precios
+            claros, sin contratos forzosos.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {plans.map(plan => (
+          {botPlans.map(plan => (
             <div
               key={plan.id}
               className={`group relative flex flex-col h-full overflow-hidden rounded-[28px] border p-7 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 ${
@@ -95,55 +39,74 @@ const Pricing: React.FC = () => {
                 style={{ backgroundColor: plan.accentColor }}
               />
 
-              <div className="relative flex justify-between items-start mb-8">
-                <div className="space-y-3">
-                  <div
-                    className={`flex items-center justify-center w-7 h-7 rounded-full border text-[10px] font-bold ${
-                      plan.featured
-                        ? 'border-amber-500/50 text-amber-400 bg-amber-500/10'
-                        : 'border-white/20 text-white/60 bg-white/5'
-                    }`}
-                  >
-                    {plan.id}
-                  </div>
-                  <h3
-                    className={`text-lg font-bold tracking-wide ${plan.featured ? 'text-amber-400' : 'text-white'}`}
-                  >
-                    {plan.name}
-                    {plan.isPremium && <span className="ml-1 text-xs">⭐⭐</span>}
-                  </h3>
-                </div>
-
-                <div className="text-right">
-                  <div className="text-3xl font-bold text-white tracking-tighter">
-                    ${plan.price}
-                  </div>
-                  <div className="text-[9px] font-bold text-white/30 tracking-widest mt-0.5">
-                    MXN
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span
-                  className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider border ${
+              <div className="relative flex justify-between items-start gap-4 mb-4">
+                <div
+                  className={`flex items-center justify-center w-7 h-7 rounded-full border text-[10px] font-bold ${
                     plan.featured
-                      ? 'border-amber-500/20 text-amber-500 bg-amber-500/5'
-                      : 'border-white/10 text-white/40 bg-white/5'
+                      ? 'border-amber-500/50 text-amber-400 bg-amber-500/10'
+                      : 'border-white/20 text-white/60 bg-white/5'
                   }`}
                 >
-                  • {plan.time}
-                </span>
-                {plan.isPremium && (
-                  <span className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                    PREMIUM
-                  </span>
-                )}
+                  {plan.id}
+                </div>
+
+                <div className="text-right shrink-0">
+                  <div className="text-3xl font-bold text-white tracking-tighter">
+                    ${plan.monthlyPrice}
+                  </div>
+                  <div className="text-[10px] font-bold text-white/50 tracking-widest mt-0.5">
+                    MXN/MES
+                  </div>
+                </div>
               </div>
 
-              <ul className="flex-1 space-y-3.5 mb-10">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-3">
+              <h3
+                className={`text-lg font-bold tracking-wide leading-snug mb-4 ${plan.featured ? 'text-amber-400' : 'text-white'}`}
+              >
+                {plan.name}
+              </h3>
+
+              <div className="flex flex-wrap gap-2 mb-5 content-start">
+                {plan.badge && (
+                  <span className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                    {plan.badge}
+                  </span>
+                )}
+                <span
+                  className={`px-2.5 py-1 rounded-2xl text-[9px] font-bold uppercase tracking-wider border leading-relaxed ${
+                    plan.featured
+                      ? 'border-amber-500/20 text-amber-500 bg-amber-500/5'
+                      : 'border-white/10 text-white/55 bg-white/5'
+                  }`}
+                >
+                  • {plan.audience}
+                </span>
+              </div>
+
+              <div className="mb-6 space-y-2">
+                <p className="text-xs text-white/60 leading-relaxed">
+                  Instalación única:{' '}
+                  <span className="text-white/90 font-semibold">${plan.setupPrice} MXN</span>
+                </p>
+                {plan.setupPromo && (
+                  <p
+                    className={`text-[11px] leading-relaxed ${
+                      plan.featured ? 'text-amber-400/80' : 'text-cyan-400/80'
+                    }`}
+                  >
+                    {plan.setupPromo}
+                  </p>
+                )}
+                <p className="text-[11px] text-white/55 leading-relaxed">{plan.includes}</p>
+              </div>
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45 mb-4">
+                Qué obtiene
+              </p>
+
+              <ul className="flex-1 space-y-3.5 mb-8">
+                {plan.features.map(feature => (
+                  <li key={feature} className="flex items-start gap-3">
                     <div
                       className={`mt-1 h-3.5 w-3.5 flex items-center justify-center shrink-0 ${
                         plan.featured ? 'text-amber-400' : 'text-cyan-400'
@@ -153,34 +116,59 @@ const Pricing: React.FC = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <span className="text-sm text-white/60 font-medium leading-tight">
+                    <span className="text-sm text-white/70 font-medium leading-snug">
                       {feature}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="space-y-5">
+              <div className="space-y-3 mt-auto">
                 <a
-                  href={plan.stripeUrl}
+                  href={whatsappUrl(plan.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`block w-full py-4 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 text-center ${
                     plan.featured
                       ? 'bg-amber-400 text-black hover:bg-amber-300 shadow-lg shadow-amber-500/20'
                       : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20'
                   }`}
                 >
-                  Comenzar ahora
+                  Cotizar por WhatsApp
                 </a>
-                <div
-                  className={`text-[10px] text-center font-bold tracking-widest uppercase ${
-                    plan.featured ? 'text-amber-500/40' : 'text-white/20'
-                  }`}
+                <a
+                  href={DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-3 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-300 text-center border border-white/10 text-white/70 hover:text-white hover:bg-white/5"
                 >
-                  {plan.description}
-                </div>
+                  Probar demo en vivo
+                </a>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 rounded-[28px] border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-400">
+              Servicio complementario
+            </p>
+            <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">
+              ¿Aún no tienes web o quieres renovar la tuya?
+            </h3>
+            <p className="text-sm text-white/60 leading-relaxed">
+              También diseñamos landing pages y sitios a medida — cotiza por WhatsApp
+            </p>
+          </div>
+          <a
+            href={whatsappUrl(WEB_DEV_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white text-black text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/90 transition-all duration-300 shrink-0"
+          >
+            WhatsApp +52 612 289 3294
+          </a>
         </div>
 
         <div className="mt-20 text-center">

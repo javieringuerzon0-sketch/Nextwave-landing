@@ -31,7 +31,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /home/u819742742/domains/nextwaveia.com/public_html/
+          server-dir: ./
           local-dir: ./dist/
           protocol: ftp
           port: 21
@@ -42,3 +42,5 @@ jobs:
             **/.git*
             **/.git*/**
             **/node_modules/**
+            **/.htaccess
+            **/.well-known/**
