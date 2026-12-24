@@ -83,8 +83,8 @@ const Footer: React.FC = () => {
               <span className="text-xl font-bold tracking-tighter text-white">NextWave IA</span>
             </a>
             <p className="text-sm text-white/40 leading-relaxed max-w-sm">
-              Liderando la vanguardia tecnológica en México. Transformamos datos en experiencias, y
-              clics en clientes leales a través de Inteligencia Artificial aplicada.
+              Automatización digital y bots de negocio 24/7 en México. El desarrollo web sigue
+              disponible como servicio complementario.
             </p>
 
             {/* Contact Info */}
@@ -149,6 +149,14 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               <li>
                 <a
+                  href="#bots-247"
+                  className="text-xs text-white/40 hover:text-white transition-colors"
+                >
+                  Bots y Recepcionista 24/7
+                </a>
+              </li>
+              <li>
+                <a
                   href="#project-inquiry"
                   className="text-xs text-white/40 hover:text-white transition-colors"
                 >
@@ -200,7 +208,7 @@ const Footer: React.FC = () => {
                   href="#testimonials"
                   className="text-xs text-white/40 hover:text-white transition-colors"
                 >
-                  Testimonios
+                  Pruebas en vivo
                 </a>
               </li>
               <li>
@@ -260,7 +268,7 @@ const Footer: React.FC = () => {
 
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-[10px] font-bold text-white/20 uppercase tracking-widest">
-            © 2025 NextWave IA - Ciudad de México. Todos los derechos reservados.
+            © 2026 NextWave IA — México. Todos los derechos reservados.
           </div>
           <div className="flex gap-8 text-[10px] font-bold text-white/20 uppercase tracking-widest">
             <a href="#" className="hover:text-white transition-colors">

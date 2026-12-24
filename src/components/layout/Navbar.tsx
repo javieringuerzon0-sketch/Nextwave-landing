@@ -49,6 +49,12 @@ const Navbar: React.FC = () => {
 
         <div className="hidden md:flex items-center gap-8">
           <a
+            href="/#bots-247"
+            className="text-xs font-semibold uppercase tracking-widest text-white/70 hover:text-white transition-colors"
+          >
+            Bots 24/7
+          </a>
+          <a
             href="/#about"
             className="text-xs font-semibold uppercase tracking-widest text-white/70 hover:text-white transition-colors"
           >
@@ -64,7 +70,7 @@ const Navbar: React.FC = () => {
             href="/#testimonials"
             className="text-xs font-semibold uppercase tracking-widest text-white/70 hover:text-white transition-colors"
           >
-            Casos
+            Pruebas
           </a>
           <a
             href="/#pricing"
@@ -184,9 +190,10 @@ const Navbar: React.FC = () => {
         {/* Navigation Links */}
         <nav className="relative px-8 space-y-3 z-20">
           {[
-            { href: '/#about', label: 'Tecnología', icon: '⚡' },
+            { href: '/#bots-247', label: 'Bots 24/7', icon: '⚡' },
+            { href: '/#about', label: 'Tecnología', icon: '✦' },
             { href: '/#portfolio', label: 'Portafolio', icon: '✦' },
-            { href: '/#testimonials', label: 'Casos', icon: '★' },
+            { href: '/#testimonials', label: 'Pruebas', icon: '★' },
             { href: '/#pricing', label: 'Precios', icon: '◆' },
             { href: '/#techstack', label: 'Herramientas', icon: '◉' },
             { href: '/planes', label: 'Planes', icon: '💎' },

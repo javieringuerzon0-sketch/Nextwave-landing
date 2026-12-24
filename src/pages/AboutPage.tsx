@@ -6,20 +6,17 @@ import {
   Palette,
   Rocket,
   Users,
-  Zap,
   CheckCircle2,
-  GitBranch,
   Server,
   Smartphone,
   Globe,
   Shield,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
 const AboutPage: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activePhase, setActivePhase] = useState(0);
+  const [, setActivePhase] = useState(0);
 
   // Scroll to top when page loads
   useEffect(() => {
